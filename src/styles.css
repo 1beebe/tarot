@@ -1250,6 +1250,25 @@ body.state-revealed .colophon {
   margin: 8px 24px 0;
 }
 
+@media (min-width: 901px) {
+  /* Keep space for the reading and controls on shorter desktops. */
+  :root {
+    --card-w-reveal: clamp(180px, min(18vw, (100dvh - 425px) / 1.6), 256px);
+  }
+
+  body.state-revealed .star-markers { top: clamp(28px, 4vh, 40px); }
+  body.state-revealed .spread-position { bottom: calc(100% + 11px); }
+  body.has-oracle.state-revealed .reveal-stage,
+  body.state-revealed .reveal-stage,
+  body.state-revealed.state-picking .reveal-stage {
+    margin: clamp(28px, 4vh, 40px) auto clamp(22px, 3vh, 34px);
+    gap: clamp(30px, 3.9vw, 54px);
+  }
+
+  body.state-revealed .reading-area { width: 760px; }
+  .reading-copy, .reading-question { font-size: clamp(17px, min(1.45vw, 2.44vh), 21px); }
+}
+
 @media (max-width: 900px) {
   .oracle-modal {
     grid-template-columns: 1fr;
