@@ -1,6 +1,6 @@
 import engine from "./reading-engine.json";
 
-const ART_VERSION = "v9";
+const ART_VERSION = "v10";
 
 export const CARD_BACK = "/assets/art/card-back.webp?v=" + ART_VERSION;
 export const ENGINE = engine;
