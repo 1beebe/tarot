@@ -48,12 +48,22 @@ function deviceType(ua) {
   return /Mobi|Android|iPhone|iPad|iPod|Tablet|Silk|Kindle/i.test(ua) ? "mobile" : "desktop";
 }
 
-function referrerHost(request, url) {
+function cleanReferrerHost(value, ownHost) {
+  if (typeof value !== "string") return null;
+  const r = value.trim().toLowerCase().replace(/^www\./, "");
+  if (!r || r === ownHost || r.length > 100) return null;
+  return /^(utm:[a-z0-9][a-z0-9._-]{0,75}|[a-z0-9][a-z0-9.-]{0,98}[a-z0-9])$/.test(r) ? r : null;
+}
+
+function referrerHost(request, url, body) {
+  const ownHost = url.hostname.toLowerCase();
+  const fromBody = body ? cleanReferrerHost(body.referrer_host, ownHost) : null;
+  if (fromBody) return fromBody;
   const ref = request.headers.get("Referer");
   if (!ref) return null;
   try {
     const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, "");
-    if (!host || host === url.hostname.toLowerCase()) return null;
+    if (!host || host === ownHost) return null;
     return host.slice(0, 100);
   } catch (_err) {
     return null;
@@ -114,7 +124,7 @@ async function recordEvent(request, env) {
       cleanCardId(body.card_id),
       cleanSlot(body.slot),
       cleanTarget(body.target),
-      referrerHost(request, url),
+      referrerHost(request, url, body),
       deviceType(ua),
       country
     ).run();

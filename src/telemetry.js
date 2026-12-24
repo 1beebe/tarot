@@ -4,9 +4,34 @@
 
 const ENDPOINT = "/api/event";
 
+let cachedReferrer = undefined;
+function coarseReferrer() {
+  if (cachedReferrer !== undefined) return cachedReferrer;
+  cachedReferrer = null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utm = (params.get("utm_source") || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+    if (utm) {
+      cachedReferrer = ("utm:" + utm).slice(0, 80);
+      return cachedReferrer;
+    }
+    if (document.referrer) {
+      const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
+      if (host && host !== window.location.hostname.toLowerCase()) {
+        cachedReferrer = host.slice(0, 100);
+        return cachedReferrer;
+      }
+    }
+  } catch (_err) {}
+  return cachedReferrer;
+}
+
 export function track(event, props) {
   try {
-    const payload = JSON.stringify(Object.assign({ event: event }, props || {}));
+    const base = { event: event };
+    const ref = coarseReferrer();
+    if (ref) base.referrer_host = ref;
+    const payload = JSON.stringify(Object.assign(base, props || {}));
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
       try {
         const blob = new Blob([payload], { type: "application/json" });

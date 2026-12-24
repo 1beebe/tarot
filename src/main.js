@@ -758,6 +758,7 @@ function openOracle() {
 
 function settleReading() {
   const count = bumpReadingCount();
+  track("reading_completed");
   synthesizeReading(drawn);
   const whisper = document.getElementById("reading-whisper");
   whisper.hidden = cardOpened();
@@ -1106,7 +1107,6 @@ async function pickCard(card, btnEl) {
 
     if (isThird && !document.body.classList.contains("state-revealed")) {
       settleReading();
-      track("reading_completed");
     }
     if (isThird) glintSpread();
   } finally {
