@@ -519,11 +519,16 @@ function storageSet(key, value) {
   try { localStorage.setItem(key, value); } catch (_err) {}
 }
 
+let openedThisVisit = false;
+let glintPlayed = false;
+
 function cardOpened() {
-  return storageGet(CARD_OPENED_KEY) === "1";
+  return openedThisVisit || storageGet(CARD_OPENED_KEY) === "1";
 }
 
 function markCardOpened() {
+  openedThisVisit = true;
+  document.querySelectorAll(".reveal-slot .card-sheen").forEach(el => el.remove());
   storageSet(CARD_OPENED_KEY, "1");
   const whisper = document.getElementById("reading-whisper");
   if (whisper) whisper.hidden = true;
@@ -1011,6 +1016,24 @@ function mountRevealedCard(slot, slotIdx, card) {
   });
 }
 
+// Reuse the flight highlight, clipped inside each face after the third card lands.
+function glintFirstSpread() {
+  if (glintPlayed || readingCount() > 1 || cardOpened() ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  glintPlayed = true;
+  document.querySelectorAll(".reveal-slot .card-3d").forEach((card, i) => {
+    const sheen = card.querySelector(".card-sheen");
+    if (!sheen || !sheen.animate) return;
+    card.querySelector(".front").appendChild(sheen);
+    const pass = sheen.animate([
+      { transform: "translateX(-95%)", opacity: 0 },
+      { transform: "translateX(0)", opacity: 0.72 },
+      { transform: "translateX(95%)", opacity: 0 }
+    ], { delay: 650 + i * 290, duration: 850, easing: "ease-in-out" });
+    pass.onfinish = () => sheen.remove();
+  });
+}
+
 async function pickCard(card, btnEl) {
   if (busy) {
     requestHeroSkip();
@@ -1059,6 +1082,7 @@ async function pickCard(card, btnEl) {
     }
 
     if (isThird && !document.body.classList.contains("state-revealed")) settleReading();
+    if (isThird) glintFirstSpread();
   } finally {
     busy = false;
   }
