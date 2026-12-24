@@ -1,12 +1,23 @@
 {
-  // Serves the tarot deck as static files at tarot.lbeebe.com (same pattern as 90day.lbeebe.com).
+  // Serves the tarot deck at tarot.lbeebe.com (same pattern as 90day.lbeebe.com).
   // "npm run build" writes the site to ./dist, then "npx wrangler deploy" uploads it.
+  // worker/index.js only handles POST /api/event (cookie-free event counts in D1 "tarot-telemetry");
+  // every other request is served as a static asset, exactly as before.
   "name": "tarot-table",
   "account_id": "7a04d38ae09f346db1700c1e02e53024",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tarot-telemetry",
+      "database_id": "7fad1cf6-541c-4d02-a3ed-d6104d8bbbca"
+    }
+  ],
   "routes": [{ "pattern": "tarot.lbeebe.com", "custom_domain": true }]
 }

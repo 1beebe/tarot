@@ -1,4 +1,5 @@
 import { CARD_BACK, CARDS, ENGINE, ORACLE, CARD_OPENED_KEY, READING_COUNT_KEY } from "./cards.js";
+import { track, outboundTarget } from "./telemetry.js";
 
 const SLIDE_MS = 450;
 const FLIP_LIFT_MS = 240;
@@ -729,6 +730,7 @@ function openOracle() {
   door.outerHTML = oracleInsertMarkup(ORACLE);
   markCardOpened();
   openOverlay("oracle-overlay");
+  track("oracle_found", { card_id: "oracle" });
   document.getElementById("oracle-close").focus();
 }
 
@@ -1048,6 +1050,7 @@ async function pickCard(card, btnEl) {
 
   const slotIdx = drawn.length;
   const isThird = slotIdx === 2;
+  track("card_drawn", { slot: slotIdx + 1, card_id: card.id });
   const fromPose = readCardPose(btnEl);
 
   drawn.push(card);
@@ -1079,7 +1082,10 @@ async function pickCard(card, btnEl) {
       flyer.remove();
     }
 
-    if (isThird && !document.body.classList.contains("state-revealed")) settleReading();
+    if (isThird && !document.body.classList.contains("state-revealed")) {
+      settleReading();
+      track("reading_completed");
+    }
     if (isThird) glintSpread();
   } finally {
     busy = false;
@@ -1149,12 +1155,15 @@ function openStory(card) {
     }
   }
   markCardOpened();
+  document.getElementById("story-overlay").dataset.cardId = card.id;
   openOverlay("story-overlay");
+  track("card_modal_opened", { card_id: card.id });
   document.getElementById("story-close").focus();
 }
 
 bindTapHaptic(document.getElementById("btn-draw-again"), HAPTIC_TICK);
 document.getElementById("btn-draw-again").addEventListener("click", function() {
+  track("redraw");
   shuffleAndReset();
 });
 document.getElementById("story-close").addEventListener("click", closeOverlays);
@@ -1210,6 +1219,36 @@ window.__pickSpecificIds = async function(ids) {
     if (card && btn) await pickCard(card, btn);
   }
 };
+
+// Telemetry: page view once per load, and outbound link clicks (footer, card stories, Oracle).
+(function bindTelemetry() {
+  try {
+    track("page_view");
+    const onLinkActivate = function(e) {
+      try {
+        if (e.type === "auxclick" && e.button !== 1) return;
+        const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        const target = outboundTarget(a.getAttribute("href"));
+        if (!target) return;
+        const props = { target: target };
+        const modal = a.closest("#story-overlay, #oracle-overlay");
+        if (modal) {
+          if (modal.id === "oracle-overlay") props.card_id = "oracle";
+          else {
+            const door = document.getElementById("story-visual");
+            const cardEl = door && door.querySelector("[data-card-id]");
+            const id = modal.dataset.cardId || (cardEl && cardEl.dataset.cardId);
+            if (id) props.card_id = id;
+          }
+        }
+        track("outbound_click", props);
+      } catch (_err) {}
+    };
+    document.addEventListener("click", onLinkActivate, true);
+    document.addEventListener("auxclick", onLinkActivate, true);
+  } catch (_err) {}
+})();
 
 window.__tarotReady = false;
 window.__getDrawn = function() { return drawn.map(function(c) { return c.id; }); };
