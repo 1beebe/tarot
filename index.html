@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="fonts-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0A0F">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Pull three cards.">
+  <title>Ligaya Beebe</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/art/card-back.webp?v=v9" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7PkRXMw.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body { background: #0B0A0F; }
+    .spray-container { opacity: 0; }
+    .overlay[hidden] { display: none !important; }
+    .hero-veil { opacity: 0; visibility: hidden; pointer-events: none; }
+  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ligaya Beebe">
+  <meta property="og:title" content="Ligaya Beebe">
+  <meta property="og:description" content="Pull three cards.">
+  <meta property="og:url" content="https://tarot.lbeebe.com/">
+  <meta property="og:image" content="https://tarot.lbeebe.com/og-card.png?v=v9">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three woodcut tarot cards on a table — Ligaya Beebe">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ligaya Beebe">
+  <meta name="twitter:description" content="Pull three cards.">
+  <meta name="twitter:image" content="https://tarot.lbeebe.com/og-card.png?v=v9">
+</head>
+<body>
+  <main class="table-canvas" aria-label="Ligaya Beebe">
+    <div class="table-grain" aria-hidden="true"></div>
+    <div class="starlight-layer" id="starlight-layer" aria-hidden="true"></div>
+    <div class="gold-frame" aria-hidden="true"></div>
+
+    <div class="star-markers" aria-hidden="true">
+      <span class="star-pip" id="star-0"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path class="star-shape" d="M12 1.5 L14.4 9.6 L22.5 12 L14.4 14.4 L12 22.5 L9.6 14.4 L1.5 12 L9.6 9.6 Z"/></svg></span>
+      <span class="star-pip" id="star-1"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path class="star-shape" d="M12 1.5 L14.4 9.6 L22.5 12 L14.4 14.4 L12 22.5 L9.6 14.4 L1.5 12 L9.6 9.6 Z"/></svg></span>
+      <span class="star-pip" id="star-2"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path class="star-shape" d="M12 1.5 L14.4 9.6 L22.5 12 L14.4 14.4 L12 22.5 L9.6 14.4 L1.5 12 L9.6 9.6 Z"/></svg></span>
+    </div>
+
+    <section class="reveal-stage" aria-live="polite">
+      <div class="reveal-slot" id="slot-0"></div>
+      <div class="reveal-slot" id="slot-1"></div>
+      <div class="reveal-slot" id="slot-2"></div>
+      <button type="button" class="oracle-peek" id="oracle-peek" hidden aria-label="Reveal the Oracle"></button>
+    </section>
+
+    <section class="reading-area" id="reading-area" aria-hidden="true">
+      <div class="reading-body" id="reading-body"></div>
+      <p class="reading-whisper" id="reading-whisper" hidden>There's more in the cards.</p>
+      <div class="reading-actions">
+        <button type="button" class="whisper-link" id="btn-draw-again">draw again</button>
+      </div>
+    </section>
+
+    <section class="spray-container" id="spray-container" aria-label="Tarot deck"></section>
+
+    <footer class="colophon">
+      <span class="colophon-name">Ligaya Beebe</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="mailto:me@lbeebe.com">me@lbeebe.com</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="llc-link" href="https://lbeebe.com/" target="_blank" rel="noopener noreferrer">L. Beebe, LLC ↗</a>
+    </footer>
+  </main>
+
+  <div class="hero-veil" id="hero-veil" aria-hidden="true"></div>
+
+  <div class="overlay" id="story-overlay" role="dialog" aria-modal="true" aria-labelledby="story-title" hidden>
+    <div class="story-modal">
+      <button type="button" class="modal-close" id="story-close" aria-label="Close">×</button>
+      <div class="story-visual" id="story-visual"></div>
+      <div class="story-copy">
+        <h2 class="story-title" id="story-title"></h2>
+        <div class="story-beats" id="story-beats"></div>
+        <div class="story-links">
+          <a class="story-link" id="story-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <a class="story-link" id="story-link-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="oracle-overlay" role="dialog" aria-modal="true" aria-labelledby="oracle-title" hidden>
+    <div class="oracle-modal">
+      <button type="button" class="modal-close" id="oracle-close" aria-label="Close">×</button>
+      <div class="oracle-visual" id="oracle-visual"></div>
+      <div class="oracle-copy">
+        <p class="oracle-found" id="oracle-found"></p>
+        <h2 class="oracle-title" id="oracle-title">XII · THE ORACLE</h2>
+        <p class="oracle-note" id="oracle-note"></p>
+        <p class="oracle-question" id="oracle-question"></p>
+        <div class="card-door" id="oracle-door"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  // Serves the tarot deck as static files at tarot.lbeebe.com (same pattern as 90day.lbeebe.com).
+  // "npm run build" writes the site to ./dist, then "npx wrangler deploy" uploads it.
+  "name": "tarot-table",
+  "account_id": "7a04d38ae09f346db1700c1e02e53024",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "tarot.lbeebe.com", "custom_domain": true }]
+}

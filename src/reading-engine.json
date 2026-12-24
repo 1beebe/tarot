@@ -1,0 +1,336 @@
+{
+  "version": "v8-voice",
+  "description": "Visitor-as-hero mirror reading for tarot-table. 100% static, zero LLM calls. Present, Challenge, and Guidance lines join through one suit-pair hinge into a single paragraph, then the Guidance card's closing question.",
+  "positions": [
+    {
+      "index": 1,
+      "key": "present",
+      "label": "Present"
+    },
+    {
+      "index": 2,
+      "key": "heart",
+      "label": "Challenge"
+    },
+    {
+      "index": 3,
+      "key": "future",
+      "label": "Guidance"
+    }
+  ],
+  "suits": {
+    "craft": {
+      "label": "Craft",
+      "about": "Making things: tools, workflows, writing about the work."
+    },
+    "room": {
+      "label": "Room",
+      "about": "People learning together: cohorts, classes, communities of practice."
+    },
+    "wild": {
+      "label": "Wild",
+      "about": "The personal and playful: inner alignment, place, travel, play."
+    },
+    "secret": {
+      "label": "Secret",
+      "about": "The hidden thirteenth card. Never part of a three-card spread."
+    }
+  },
+  "labels": {
+    "question": "A question for you",
+    "cardStory": "Why this card is in my deck",
+    "oracleFound": "You found a hidden card"
+  },
+  "postDrawHint": "There's more in the cards.",
+  "postDrawHintStorageKey": "tarotTable.cardOpened",
+  "oracle": {
+    "trigger": "After the visitor's second reading settles, a fourth card peeks out from behind the spread with a gold glint. No announcement.",
+    "cardId": "oracle"
+  },
+  "cards": [
+    {
+      "id": "tinkerer",
+      "num": "0",
+      "name": "THE TINKERER",
+      "suit": "craft",
+      "secret": false,
+      "mirror": {
+        "present": "There's a small idea you want to try, and you don't have a plan for it yet.",
+        "heart": "you keep it to yourself because you're nervous about anyone seeing it half done.",
+        "future": "Get a first version working this week, and leave a few rough edges in it.",
+        "question": "What would you try if nobody graded the first draft?"
+      },
+      "ligaya": {
+        "project": "The Interviewer",
+        "blurb": "Talks with you about what you actually built, then drafts in your voice.",
+        "story": "I built The Interviewer for Buffer's Commit contest to interview you about what you made and draft in your own voice.",
+        "keywords": "Small working prototypes. Learning with your hands. Following a hunch. Over-polishing. Hiding the first draft forever.",
+        "link": "https://interviewer.lbeebe.com/",
+        "linkLabel": "Try The Interviewer ↗"
+      }
+    },
+    {
+      "id": "speedrunner",
+      "num": "VII",
+      "name": "THE SPEEDRUNNER",
+      "suit": "craft",
+      "secret": false,
+      "mirror": {
+        "present": "You are tired of spending your best hours on the slowest part of the week.",
+        "heart": "moving faster only helps when you still check what comes out the other side.",
+        "future": "Cut one piece of busywork in half and keep your own judgment on the part that counts.",
+        "question": "Which slow habit are you keeping just because it feels familiar?"
+      },
+      "ligaya": {
+        "project": "Articulate Rise x Claude Code",
+        "blurb": "Module build time cut from 6.87 to 4.48 hours, with human judgment kept in.",
+        "story": "I paired Articulate Rise with Claude Code to cut per-module course build time from 6.87 to 4.48 hours without losing the client's voice.",
+        "keywords": "Buying back your hours. Smart leverage. Cutting tedium. Impatience. Moving too fast to check what comes out the other side.",
+        "link": "https://lbeebe.com/portfolio/#rise",
+        "linkLabel": "See the Rise workflow ↗"
+      }
+    },
+    {
+      "id": "cofounder",
+      "num": "VIII",
+      "name": "THE CO-FOUNDER",
+      "suit": "craft",
+      "secret": false,
+      "mirror": {
+        "present": "You can build on something that already exists and bring in someone who knows part of it.",
+        "heart": "doing everything yourself seems faster at first, and then the right person never gets a chance to join.",
+        "future": "Ask one person you trust to build alongside you and name what belongs to whom early.",
+        "question": "Who already knows half of what you're trying to figure out alone?"
+      },
+      "ligaya": {
+        "project": "10xJobs & 10xcolleges",
+        "blurb": "An AI admissions coach built on my co-founder's open-source counseling skills.",
+        "story": "I co-founded 10xJobs and built 10xcolleges, an open-source AI college admissions coach.",
+        "keywords": "Shared momentum. Building on strong foundations. Clear credit. Control. Carrying every role alone because delegating feels slower.",
+        "link": "https://github.com/1beebe/10xcolleges",
+        "linkLabel": "See 10xcolleges on GitHub ↗"
+      }
+    },
+    {
+      "id": "chronicler",
+      "num": "IX",
+      "name": "THE CHRONICLER",
+      "suit": "craft",
+      "secret": false,
+      "mirror": {
+        "present": "You're in the middle of something, and it's too early to sum it up.",
+        "heart": "if you hold off until the story sounds finished, you lose the details worth keeping.",
+        "future": "Write down what is true today before hindsight tidies it up.",
+        "question": "What are you living through right now that you will want to remember accurately?"
+      },
+      "ligaya": {
+        "project": "Builder Joy (Substack)",
+        "blurb": "My second brain became my agent orchestration layer.",
+        "story": "On my Substack, Builder Joy, I write about wiring a personal Markdown vault to a fleet of agents and what breaks along the way.",
+        "keywords": "Writing before the polish. Fresh honesty. Keeping the receipts. Performance. Waiting for polish until the useful truth disappears.",
+        "link": "https://lbeebe.substack.com/p/my-second-brain-became-my-agent-orchestration",
+        "linkLabel": "Read on Substack ↗"
+      }
+    },
+    {
+      "id": "architect",
+      "num": "I",
+      "name": "THE ARCHITECT",
+      "suit": "room",
+      "secret": false,
+      "mirror": {
+        "present": "You are ready to build something that lasts longer than a burst of enthusiasm.",
+        "heart": "you keep moving on to the next build before the last one has had a chance to settle.",
+        "future": "Let what you already built hold for a minute, and listen to what comes back.",
+        "question": "What have you already built that you haven't given enough time to work?"
+      },
+      "ligaya": {
+        "project": "AI Architect Program",
+        "blurb": "144 registrants, 96% satisfaction, zero paid marketing.",
+        "story": "I ran the AI Architect Program, a peer-led cohort that drew 144 registrants by word of mouth and hit 96% satisfaction with zero ad spend.",
+        "keywords": "Building in public. Peer-led momentum. Letting the numbers speak. Restlessness. Building the next thing so you don't have to let this one land.",
+        "link": "https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html",
+        "linkLabel": "Read the program report ↗"
+      }
+    },
+    {
+      "id": "teacher",
+      "num": "V",
+      "name": "THE TEACHER",
+      "suit": "room",
+      "secret": false,
+      "mirror": {
+        "present": "Someone near you is stuck on the first step of something you know how to make easy.",
+        "heart": "you tend to explain the whole thing when people just want to try the first step themselves.",
+        "future": "Show the smallest working move and let someone else try it with their own hands.",
+        "question": "Where could you show the first step and hand over the controls?"
+      },
+      "ligaya": {
+        "project": "I design AI training programs",
+        "blurb": "Hands-on, playful builds are how people actually get fluent with AI.",
+        "story": "I design playful, practical AI training programs at lbeebe.com so teams actually build fluency that sticks.",
+        "keywords": "Hands-on fluency. Making hard tools approachable. Generosity. Over-explaining. Handing over the whole map when someone only needed the first step.",
+        "link": "https://lbeebe.com/",
+        "linkLabel": "Visit lbeebe.com ↗"
+      }
+    },
+    {
+      "id": "night-owl",
+      "num": "VI",
+      "name": "THE NIGHT OWL",
+      "suit": "room",
+      "secret": false,
+      "mirror": {
+        "present": "You have been carrying more of the schedule than anyone else can see.",
+        "heart": "staying up late to fix things can feel heroic, and it wears down the schedule you'd like to keep.",
+        "future": "Plan the next few weeks so they still work on an ordinary day when you're tired.",
+        "question": "What in your week only holds together because you stay up late to patch it?"
+      },
+      "ligaya": {
+        "project": "Developing Digital Citizenship",
+        "blurb": "39 of 40 teachers finished a course built for the person who missed the live hour.",
+        "story": "I designed a 10-week virtual exchange for 40 English teachers across time zones; 39 finished, and the program was renewed twice.",
+        "keywords": "Systems built for real humans. Working across time zones. Steady follow-through. Burnout. Wearing late-night heroics like a badge.",
+        "link": "https://lbeebe.com/portfolio/#digital-citizenship",
+        "linkLabel": "Read the case study ↗"
+      }
+    },
+    {
+      "id": "host",
+      "num": "XI",
+      "name": "THE HOST",
+      "suit": "room",
+      "secret": false,
+      "mirror": {
+        "present": "People relax faster when you are the one setting the tone in the room.",
+        "heart": "taking care of everyone else is an easy way to postpone your own work.",
+        "future": "Have a few curious people over, and save a seat at the table for yourself.",
+        "question": "Where are you hosting everyone else when you also need a seat?"
+      },
+      "ligaya": {
+        "project": "Weekly Vibecoding community of practice",
+        "blurb": "Curious builders show up and leave with something working.",
+        "story": "I host a weekly Vibecoding community of practice and wrote up what I learned from accidentally signing up for two hackathons at once.",
+        "keywords": "Setting a warm table. Curious company. People leaving with something real. Over-functioning. Hosting everyone else while postponing your own work.",
+        "link": "https://lbeebe.substack.com/p/how-to-host-a-builder-event",
+        "linkLabel": "Read on Substack ↗"
+      }
+    },
+    {
+      "id": "two-selves",
+      "num": "II",
+      "name": "THE TWO SELVES",
+      "suit": "wild",
+      "secret": false,
+      "mirror": {
+        "present": "You have been saying one thing matters while spending your days on something else.",
+        "heart": "you are tired because your calendar and your values do not match.",
+        "future": "Let go of one commitment you have already decided to drop.",
+        "question": "Where do your hours and your values disagree most right now?"
+      },
+      "ligaya": {
+        "project": "Alignment Study",
+        "blurb": "Actions != Values -> Misalignment, animated from a Canva sketch.",
+        "story": "This started as a single Canva sketch (Actions != Values -> Misalignment) that I animated into a looping yellow study.",
+        "keywords": "Honest inventory. Calendar matching values. Naming the split. Running on fumes. Treating misalignment like a scheduling problem.",
+        "link": "https://www.linkedin.com/feed/update/urn:li:share:7541260882647908352",
+        "linkLabel": "Watch the Alignment Study on LinkedIn ↗"
+      }
+    },
+    {
+      "id": "swamp",
+      "num": "III",
+      "name": "THE SWAMP NATURALIST",
+      "suit": "wild",
+      "secret": false,
+      "mirror": {
+        "present": "You've been at the screen a lot lately, and a walk outside would probably help you think.",
+        "heart": "time away from work keeps getting pushed back because it feels like something you have to deserve first.",
+        "future": "Protect one unscheduled hour and watch something slow just because it is interesting.",
+        "question": "When did you last notice something without trying to turn it into anything?"
+      },
+      "ligaya": {
+        "project": "Estero, Florida",
+        "blurb": "Two kids, a sketchbook, and herons and gators in the wetlands.",
+        "story": "Home base is Estero, Florida: two kids, a sketchbook, and herons and gators in the wetlands.",
+        "keywords": "Unhurried attention. Life off the laptop. Slow curiosity. Screen fatigue. Treating rest like a reward you still haven't earned.",
+        "link": "mailto:me@lbeebe.com",
+        "linkLabel": "Say hello by email ↗"
+      }
+    },
+    {
+      "id": "wanderer",
+      "num": "IV",
+      "name": "THE WANDERER",
+      "suit": "wild",
+      "secret": false,
+      "mirror": {
+        "present": "Your path looks scattered up close, but the pieces have been coming together for years.",
+        "heart": "part of you still wonders if you have to leave the room to find something worth caring about.",
+        "future": "Count the detours as part of the credential and bring what they taught you into what comes next.",
+        "question": "Which detour ended up teaching you the thing you rely on most?"
+      },
+      "ligaya": {
+        "project": "20 years living overseas",
+        "blurb": "The Philippines, the Tibetan Plateau, South Africa, and Spokane, WA, for that bit of mundane.",
+        "story": "I spent 20 years overseas (the Philippines, the Tibetan Plateau, South Africa), plus Spokane, WA, NYC public schools, and a Fo Guang Shan photo that landed on a university press book cover.",
+        "keywords": "Long-view perspective. Detours as credentials. Strange rooms. Rootlessness. Thinking you have to leave to find something worth caring about.",
+        "link": "https://lbeebe.com/portfolio/#earlier-work",
+        "linkLabel": "See my earlier work ↗",
+        "secondaryLink": "https://muse.jhu.edu/book/8153",
+        "secondaryLinkLabel": "See the book cover ↗"
+      }
+    },
+    {
+      "id": "arcade",
+      "num": "X",
+      "name": "THE ARCADE GHOST",
+      "suit": "wild",
+      "secret": false,
+      "mirror": {
+        "present": "You have been taking things a little too seriously for how much you are still figuring out.",
+        "heart": "you keep dismissing the playful experiment because it does not look impressive yet.",
+        "future": "Spend an afternoon on the weird little side project and see where it goes.",
+        "question": "What would you make if it were allowed to be completely useless?"
+      },
+      "ligaya": {
+        "project": "An ode to Marble Madness, twice",
+        "blurb": "The same 1980s game, rebuilt twice with Claude, to see what changed.",
+        "story": "I rebuilt a 1980s isometric game twice with Claude just to test how the physics, controls, and feel changed.",
+        "keywords": "Play as fluency. Strange side quests. Tactile curiosity. Self-consciousness. Dismissing an experiment because it doesn't look serious yet.",
+        "link": "https://lbeebe.substack.com/p/an-ode-to-marble-madness-twice",
+        "linkLabel": "Read the essay ↗"
+      }
+    },
+    {
+      "id": "oracle",
+      "num": "XII",
+      "name": "THE ORACLE",
+      "suit": "secret",
+      "secret": true,
+      "mirror": {
+        "note": "You found the card that was hiding behind your spread. Some questions are worth asking twice, of more than one oracle.",
+        "question": "What would you ask if you could pull one more card?"
+      },
+      "ligaya": {
+        "project": "Shake",
+        "blurb": "The first oracle I vibe-coded: a magic 8-ball that finds shake songs from across music history.",
+        "story": "Before this tarot table, I vibe-coded Shake, a magic 8-ball that pulls shake songs from across music history. Apparently I have a type.",
+        "keywords": "Noticing the hidden door. Pattern recognition. Dry humor. Indecision. Asking for a sign when you already know the answer.",
+        "link": "https://shake.madewithremy.com/",
+        "linkLabel": "Ask another oracle ↗"
+      }
+    }
+  ],
+  "suitHinges": {
+    "craft-craft": "Underneath that, ",
+    "craft-room": "Still, ",
+    "craft-wild": "Even so, ",
+    "room-craft": "Behind that, ",
+    "room-room": "More than that, ",
+    "room-wild": "Meanwhile, ",
+    "wild-craft": "Right beside that, ",
+    "wild-room": "At the same time, ",
+    "wild-wild": "Further in, "
+  }
+}
