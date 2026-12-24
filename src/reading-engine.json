@@ -62,9 +62,9 @@
       },
       "ligaya": {
         "project": "The Interviewer",
-        "blurb": "Talks with you about what you actually built, then drafts in your voice.",
-        "story": "I built The Interviewer for Buffer's Commit contest to interview you about what you made and draft in your own voice.",
-        "keywords": "Small working prototypes. Learning with your hands. Following a hunch. Over-polishing. Hiding the first draft forever.",
+        "blurb": "Asks you questions about what you actually built, then drafts posts in your voice.",
+        "story": "I built The Interviewer for Buffer's Commit contest to interview you about your work and draft in your own voice.",
+        "keywords": "Small working prototypes. Learning with your hands. Following a hunch. Tinkering as avoidance. Hiding the first draft forever.",
         "link": "https://interviewer.lbeebe.com/",
         "linkLabel": "Try The Interviewer ↗"
       }
