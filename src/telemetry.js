@@ -3,6 +3,33 @@
 // never throw, delay, or change anything the visitor sees.
 
 const ENDPOINT = "/api/event";
+const NO_TRACK_KEY = "tarotTable.noTrack";
+
+function isOptedOut() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const flag = params.get("notrack");
+    if (flag === "1" || flag === "true") {
+      localStorage.setItem(NO_TRACK_KEY, "1");
+      params.delete("notrack");
+      const qs = params.toString();
+      const clean = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      if (window.history && window.history.replaceState) window.history.replaceState(null, "", clean);
+      return true;
+    }
+    if (flag === "0" || flag === "false") {
+      localStorage.removeItem(NO_TRACK_KEY);
+      params.delete("notrack");
+      const qs = params.toString();
+      const clean = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      if (window.history && window.history.replaceState) window.history.replaceState(null, "", clean);
+      return false;
+    }
+    return localStorage.getItem(NO_TRACK_KEY) === "1";
+  } catch (_err) {
+    return false;
+  }
+}
 
 let cachedReferrer = undefined;
 function coarseReferrer() {
@@ -28,6 +55,7 @@ function coarseReferrer() {
 
 export function track(event, props) {
   try {
+    if (isOptedOut()) return;
     const base = { event: event };
     const ref = coarseReferrer();
     if (ref) base.referrer_host = ref;
