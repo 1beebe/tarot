@@ -85,7 +85,7 @@
         "project": "Articulate Rise x Claude Code",
         "blurb": "Module build time cut from 6.87 to 4.48 hours, with human judgment kept in.",
         "story": "I paired Articulate Rise with Claude Code to cut per-module course build time from 6.87 to 4.48 hours without losing the client's voice.",
-        "keywords": "Buying back your hours. Smart leverage. Cutting tedium. Impatience. Moving too fast to check what comes out the other side.",
+        "keywords": "Buying back your hours. Smart leverage. Cutting tedium. Impatience. Time is a finite and precious resource.",
         "link": "https://lbeebe.com/portfolio/#rise",
         "linkLabel": "See the Rise workflow ↗"
       }
@@ -105,8 +105,8 @@
       "ligaya": {
         "project": "10xJobs & 10xcolleges",
         "blurb": "An AI admissions coach built on my co-founder's open-source counseling skills.",
-        "story": "I co-founded 10xJobs and built 10xcolleges, an open-source AI college admissions coach.",
-        "keywords": "Shared momentum. Building on strong foundations. Clear credit. Control. Carrying every role alone because delegating feels slower.",
+        "story": "I co-founded 10xJobs and built 10xcolleges, two open-source AI coaches to help people through transitions.",
+        "keywords": "Shared momentum. Building on strong foundations. Clear credit. Control. Carrying every role alone because delegating feels slower. Generative conflict.",
         "link": "https://github.com/1beebe/10xcolleges",
         "linkLabel": "See 10xcolleges on GitHub ↗"
       }
@@ -126,8 +126,8 @@
       "ligaya": {
         "project": "Builder Joy (Substack)",
         "blurb": "My second brain became my agent orchestration layer.",
-        "story": "On my Substack, Builder Joy, I write about wiring a personal Markdown vault to a fleet of agents and what breaks along the way.",
-        "keywords": "Writing before the polish. Fresh honesty. Keeping the receipts. Performance. Waiting for polish until the useful truth disappears.",
+        "story": "On my Substack, Builder Joy, I wrote about wiring a personal Markdown vault to a fleet of agents and what breaks along the way.",
+        "keywords": "Words are spells. Fresh honesty. Keeping the receipts. Performance. Waiting for polish until the useful truth disappears.",
         "link": "https://lbeebe.substack.com/p/my-second-brain-became-my-agent-orchestration",
         "linkLabel": "Read on Substack ↗"
       }
@@ -147,7 +147,7 @@
       "ligaya": {
         "project": "AI Architect Program",
         "blurb": "144 registrants, 96% satisfaction, zero paid marketing.",
-        "story": "I ran the AI Architect Program, a peer-led cohort that drew 144 registrants by word of mouth and hit 96% satisfaction with zero ad spend.",
+        "story": "I designed the AI Architect Program, a peer-led cohort that drew 144 registrants by word of mouth and hit 96% satisfaction with zero ad spend.",
         "keywords": "Building in public. Peer-led momentum. Letting the numbers speak. Restlessness. Building the next thing so you don't have to let this one land.",
         "link": "https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html",
         "linkLabel": "Read the program report ↗"
@@ -209,9 +209,9 @@
       },
       "ligaya": {
         "project": "Weekly Vibecoding community of practice",
-        "blurb": "Curious builders show up and leave with something working.",
+        "blurb": "Curious builders show up. Presenting your builds reinforces what you learned. Others learn something, too. Win win.",
         "story": "I host a weekly Vibecoding community of practice and wrote up what I learned from accidentally signing up for two hackathons at once.",
-        "keywords": "Setting a warm table. Curious company. People leaving with something real. Over-functioning. Hosting everyone else while postponing your own work.",
+        "keywords": "Setting a warm table. Curious company. People leaving with something new. Over-functioning. Hosting everyone else while postponing your own work.",
         "link": "https://lbeebe.substack.com/p/how-to-host-a-builder-event",
         "linkLabel": "Read on Substack ↗"
       }
@@ -251,9 +251,9 @@
       },
       "ligaya": {
         "project": "Estero, Florida",
-        "blurb": "Two kids, a sketchbook, and herons and gators in the wetlands.",
-        "story": "Home base is Estero, Florida: two kids, a sketchbook, and herons and gators in the wetlands.",
-        "keywords": "Unhurried attention. Life off the laptop. Slow curiosity. Screen fatigue. Treating rest like a reward you still haven't earned.",
+        "blurb": "I have two kids, an empty-ish sketchbook, and herons and gators in my backyard wetlands.",
+        "story": "I always pack too many journals, sketchbooks and books when I go on vacation. I love taking mobile photos of Florida birds and wildlife.",
+        "keywords": "Unhurried attention. Analog pursuits. Slow curiosity. Screen fatigue. Treating rest like a reward you still haven't earned.",
         "link": "mailto:me@lbeebe.com",
         "linkLabel": "Say hello by email ↗"
       }
@@ -274,7 +274,7 @@
         "project": "20 years living overseas",
         "blurb": "The Philippines, the Tibetan Plateau, South Africa, and Spokane, WA, for that bit of mundane.",
         "story": "I spent 20 years overseas (the Philippines, the Tibetan Plateau, South Africa), plus Spokane, WA, NYC public schools, and a Fo Guang Shan photo that landed on a university press book cover.",
-        "keywords": "Long-view perspective. Detours as credentials. Strange rooms. Rootlessness. Thinking you have to leave to find something worth caring about.",
+        "keywords": "Long-view perspective. Detours as credentials. Strange rooms. Rootlessness. Wanderlust. Thinking you have to leave to find something worth caring about.",
         "link": "https://lbeebe.com/portfolio/#earlier-work",
         "linkLabel": "See my earlier work ↗",
         "secondaryLink": "https://muse.jhu.edu/book/8153/image/front_cover",
@@ -314,9 +314,9 @@
       },
       "ligaya": {
         "project": "Shake",
-        "blurb": "The first oracle I vibe-coded: a magic 8-ball that finds shake songs from across music history.",
-        "story": "Before this tarot table, I vibe-coded Shake, a magic 8-ball that pulls shake songs from across music history. Apparently I have a type.",
-        "keywords": "Noticing the hidden door. Pattern recognition. Dry humor. Indecision. Asking for a sign when you already know the answer.",
+        "blurb": "The first oracle I vibe-coded: a magic 8-ball that finds songs with the word "shake" across music history.",
+        "story": "Before this tarot site, I built Shake, a magic 8-ball where you can "shake-for-next-song." Apparently I have a type.",
+        "keywords": "Noticing the hidden door. Pattern recognition. Dry humor. Oracular spectacular. Asking for a sign when you already know the answer.",
         "link": "https://shake.madewithremy.com/",
         "linkLabel": "Ask another oracle ↗"
       }
