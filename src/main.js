@@ -1029,7 +1029,7 @@ function glintFirstSpread() {
       { transform: "translateX(-95%)", opacity: 0 },
       { transform: "translateX(0)", opacity: 0.72 },
       { transform: "translateX(95%)", opacity: 0 }
-    ], { delay: 650 + i * 290, duration: 850, easing: "ease-in-out" });
+    ], { delay: 5000 + i * 290, duration: 850, easing: "ease-in-out" });
     pass.onfinish = () => sheen.remove();
   });
 }
