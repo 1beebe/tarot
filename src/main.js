@@ -665,35 +665,57 @@ function placeOraclePeek() {
   const slot = document.getElementById("slot-2");
   const stage = peek && peek.parentElement;
   if (!peek || peek.hidden || !slot || !stage) return;
-  const stageRect = stage.getBoundingClientRect();
-  const slotRect = slot.getBoundingClientRect();
-  const peekW = peek.offsetWidth || 52;
-  const peekH = peek.offsetHeight || peekW * 1.6;
-  const mobile = window.innerWidth <= 640;
-  let left;
-  let top;
-  if (mobile) {
-    left = slotRect.right - stageRect.left - peekW + 6;
-    top = slotRect.bottom - stageRect.top + 10;
-    const maxLeft = Math.max(0, stageRect.width - peekW - 2);
-    left = Math.min(Math.max(0, left), maxLeft);
-  } else {
-    left = slotRect.right - stageRect.left - 18;
-    top = slotRect.top - stageRect.top + slotRect.height * 0.16;
-  }
   const previousTransition = peek.style.transition;
   peek.style.transition = "none";
-  peek.style.left = left.toFixed(1) + "px";
-  peek.style.top = top.toFixed(1) + "px";
+  peek.style.transform = "";
+  const stageRect = stage.getBoundingClientRect();
+  const slotRect = slot.getBoundingClientRect();
+  const cardW = slot.offsetWidth || slotRect.width;
+  const cardH = slot.offsetHeight || slotRect.height;
+  const mobile = window.innerWidth <= 640;
+  // Oracle is a full card of the same deck, scaled to card 3, tucked underneath it.
+  const w = Math.round(cardW * (mobile ? 0.96 : 0.92));
+  const h = Math.round(w * 1.6);
+  peek.style.width = w + "px";
+  peek.style.height = h + "px";
+  // Negative angle: the bottom-right corner swings out to the right and down.
+  const deg = mobile ? -13 : -12;
+  const a = deg * Math.PI / 180;
+  const cos = Math.cos(a);
+  const sin = Math.sin(a);
+  // How far the exposed corner sticks out past card 3's bottom-right corner.
+  const outX = mobile ? 13 : 26;
+  const outY = mobile ? 30 : 42;
+  // Card 3 rests tilted (--rest-tilt 2.4deg), so its corner sits slightly lower than the slot box.
+  const tilt = 2.4 * Math.PI / 180;
+  const cornerX = slotRect.left + slotRect.width / 2 + (cardW / 2) * Math.cos(tilt) - (cardH / 2) * Math.sin(tilt);
+  const cornerY = slotRect.top + slotRect.height / 2 + (cardW / 2) * Math.sin(tilt) + (cardH / 2) * Math.cos(tilt);
+  // Bottom-right corner of the peek, relative to its centre, after rotation.
+  const brX = (w / 2) * cos - (h / 2) * sin;
+  const brY = (w / 2) * sin + (h / 2) * cos;
+  const cx = cornerX + outX - brX;
+  const cy = cornerY + outY - brY;
+  peek.style.left = (cx - w / 2 - stageRect.left).toFixed(1) + "px";
+  peek.style.top = (cy - h / 2 - stageRect.top).toFixed(1) + "px";
+  peek.style.setProperty("--peek-rot", deg + "deg");
   void peek.offsetWidth;
-  if (mobile) {
-    const placed = peek.getBoundingClientRect();
-    const stageAfter = stage.getBoundingClientRect();
-    const clearance = Math.ceil(placed.bottom - stageAfter.bottom + 16);
-    stage.style.marginBottom = Math.max(clearance, 0) + "px";
-  } else {
-    stage.style.marginBottom = "";
+  // Keep the peek's upper-left corner hidden under card 3 so nothing shows in the gap beside card 2,
+  // without letting the exposed corner run past the edge of the screen.
+  const cardEl = slot.querySelector(".card-3d") || slot;
+  const cardRect = cardEl.getBoundingClientRect();
+  let placedNow = peek.getBoundingClientRect();
+  const hideLeft = (cardRect.left + 4) - placedNow.left;
+  const roomRight = (document.documentElement.clientWidth - 6) - placedNow.right;
+  const shiftX = Math.max(0, Math.min(hideLeft, roomRight));
+  if (shiftX > 0) {
+    peek.style.left = (parseFloat(peek.style.left) + shiftX).toFixed(1) + "px";
+    void peek.offsetWidth;
   }
+  // Keep the reading clear of the exposed corner (and its tap area) on every size.
+  const placed = peek.getBoundingClientRect();
+  const stageAfter = stage.getBoundingClientRect();
+  const clearance = Math.ceil(placed.bottom - stageAfter.bottom + (mobile ? 22 : 18));
+  stage.style.marginBottom = Math.max(clearance, 0) + "px";
   peek.style.transition = previousTransition;
 }
 
@@ -701,7 +723,7 @@ function showOraclePeek() {
   const peek = document.getElementById("oracle-peek");
   if (!peek || !ORACLE) return;
   peek.hidden = false;
-  peek.innerHTML = cardFaceMarkup(ORACLE);
+  peek.innerHTML = '<img class="oracle-peek-back" src="' + CARD_BACK + '" alt="" draggable="false" decoding="async" width="520" height="832">';
   document.body.classList.add("has-oracle");
   placeOraclePeek();
 }
