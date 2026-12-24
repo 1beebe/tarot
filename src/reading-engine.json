@@ -56,8 +56,8 @@
       "secret": false,
       "mirror": {
         "present": "There's a small idea you want to try, and you don't have a plan for it yet.",
-        "heart": "you keep it to yourself because you're nervous about anyone seeing it half done.",
-        "future": "Get a first version working this week, and leave a few rough edges in it.",
+        "heart": "there's always one more little thing to fix before you let anyone see it.",
+        "future": "Get a first version working this week; leave a few rough edges in it.",
         "question": "What would you try if nobody graded the first draft?"
       },
       "ligaya": {
