@@ -362,7 +362,7 @@ body.state-revealed .spread-position {
   inset: 0;
   border-radius: var(--card-radius);
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 22%, rgba(255, 236, 190, 0.0) 40%, rgba(255, 236, 190, 0.28) 50%, rgba(255, 236, 190, 0.0) 60%, transparent 78%);
+  background: linear-gradient(115deg, transparent 18%, rgba(217, 168, 72, 0.0) 34%, rgba(217, 168, 72, 0.32) 46%, rgba(255, 244, 210, 0.58) 52%, rgba(217, 168, 72, 0.28) 58%, rgba(217, 168, 72, 0.0) 70%, transparent 84%);
   opacity: 0;
   transform: translate3d(-80%, 0, 1px);
   backface-visibility: hidden;

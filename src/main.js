@@ -1042,18 +1042,34 @@ function mountRevealedCard(slot, slotIdx, card) {
 
 // Reuse the flight highlight, clipped inside each face after the third card lands.
 function glintSpread() {
-  if (cardOpened() ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const needsHint = !cardOpened();
   document.querySelectorAll(".reveal-slot .card-3d").forEach((card, i) => {
     const sheen = card.querySelector(".card-sheen");
     if (!sheen || !sheen.animate) return;
     card.querySelector(".front").appendChild(sheen);
-    const pass = sheen.animate([
+    const frames = [
       { transform: "translateX(-95%)", opacity: 0 },
-      { transform: "translateX(0)", opacity: 0.72 },
+      { transform: "translateX(0)", opacity: 0.88 },
       { transform: "translateX(95%)", opacity: 0 }
-    ], { delay: 5000 + i * 290, duration: 850, easing: "ease-in-out" });
-    pass.onfinish = () => sheen.remove();
+    ];
+    const first = sheen.animate(frames, {
+      delay: 1400 + i * 240,
+      duration: 900,
+      easing: "ease-in-out"
+    });
+    first.onfinish = () => {
+      if (!needsHint || cardOpened() || !sheen.isConnected) {
+        sheen.remove();
+        return;
+      }
+      const second = sheen.animate(frames, {
+        delay: 3700,
+        duration: 950,
+        easing: "ease-in-out"
+      });
+      second.onfinish = () => sheen.remove();
+    };
   });
 }
 
