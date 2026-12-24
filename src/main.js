@@ -520,7 +520,6 @@ function storageSet(key, value) {
 }
 
 let openedThisVisit = false;
-let glintPlayed = false;
 
 function cardOpened() {
   return openedThisVisit || storageGet(CARD_OPENED_KEY) === "1";
@@ -1017,10 +1016,9 @@ function mountRevealedCard(slot, slotIdx, card) {
 }
 
 // Reuse the flight highlight, clipped inside each face after the third card lands.
-function glintFirstSpread() {
-  if (glintPlayed || readingCount() > 1 || cardOpened() ||
+function glintSpread() {
+  if (cardOpened() ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  glintPlayed = true;
   document.querySelectorAll(".reveal-slot .card-3d").forEach((card, i) => {
     const sheen = card.querySelector(".card-sheen");
     if (!sheen || !sheen.animate) return;
@@ -1082,7 +1080,7 @@ async function pickCard(card, btnEl) {
     }
 
     if (isThird && !document.body.classList.contains("state-revealed")) settleReading();
-    if (isThird) glintFirstSpread();
+    if (isThird) glintSpread();
   } finally {
     busy = false;
   }
