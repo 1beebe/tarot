@@ -450,6 +450,7 @@ function resetSlots() {
   }
   document.getElementById("reading-body").innerHTML = "";
   document.getElementById("reading-whisper").hidden = true;
+  hideSpreadCue(true);
   hideOraclePeek();
   document.body.classList.remove("has-oracle");
   document.querySelectorAll(".spray-card.is-friction").forEach(function(card) {
@@ -466,6 +467,7 @@ function shuffleAndReset() {
   setHeroVeil(false);
   document.querySelectorAll(".flight-card").forEach(function(flyer) { flyer.remove(); });
   drawn = [];
+  spreadCueDismissed = false;
   document.body.classList.remove("state-picking", "state-revealed");
   document.documentElement.classList.remove("state-revealed");
   document.getElementById("reading-area").setAttribute("aria-hidden", "true");
@@ -532,6 +534,63 @@ function markCardOpened() {
   storageSet(CARD_OPENED_KEY, "1");
   const whisper = document.getElementById("reading-whisper");
   if (whisper) whisper.hidden = true;
+  dismissSpreadCue();
+}
+
+let spreadCueDismissed = false;
+let spreadCueTimer = null;
+let spreadCueHideTimer = null;
+
+function clearSpreadCueTimers() {
+  if (spreadCueTimer) {
+    clearTimeout(spreadCueTimer);
+    spreadCueTimer = null;
+  }
+  if (spreadCueHideTimer) {
+    clearTimeout(spreadCueHideTimer);
+    spreadCueHideTimer = null;
+  }
+}
+
+function hideSpreadCue(immediate) {
+  const cue = document.getElementById("spread-cue");
+  if (!cue) return;
+  clearSpreadCueTimers();
+  if (immediate || reduceMotion || cue.hidden) {
+    cue.classList.remove("is-visible", "is-leaving");
+    cue.hidden = true;
+    return;
+  }
+  cue.classList.remove("is-visible");
+  cue.classList.add("is-leaving");
+  spreadCueHideTimer = setTimeout(function() {
+    cue.hidden = true;
+    cue.classList.remove("is-leaving");
+    spreadCueHideTimer = null;
+  }, 400);
+}
+
+function showSpreadCue() {
+  const cue = document.getElementById("spread-cue");
+  if (!cue || spreadCueDismissed) return;
+  clearSpreadCueTimers();
+  cue.hidden = false;
+  cue.classList.remove("is-leaving", "is-visible");
+  if (reduceMotion) {
+    cue.classList.add("is-visible");
+    return;
+  }
+  // Fade in with the first warm-gold foil pass (~1.4s after the spread settles).
+  spreadCueTimer = setTimeout(function() {
+    spreadCueTimer = null;
+    if (spreadCueDismissed || cue.hidden) return;
+    cue.classList.add("is-visible");
+  }, 1400);
+}
+
+function dismissSpreadCue() {
+  spreadCueDismissed = true;
+  hideSpreadCue(false);
 }
 
 function bumpReadingCount() {
@@ -632,8 +691,10 @@ function synthesizeReading(cards) {
     const sep = idx ? '<span class="reading-door-sep" aria-hidden="true">·</span>' : "";
     return (
       sep +
-      '<button type="button" class="reading-door-link" id="door-' + idx + '" data-card-id="' + escapeHtml(card.id) + '">' +
-        escapeHtml(quietCardTitle(card)) +
+      '<button type="button" class="reading-door-link" id="door-' + idx + '" data-card-id="' + escapeHtml(card.id) + '" aria-label="' +
+        escapeHtml(quietCardTitle(card) + ". Read the story") + '">' +
+        '<span class="reading-door-name">' + escapeHtml(quietCardTitle(card)) + "</span>" +
+        '<span class="reading-story-cue">Read the story →</span>' +
       "</button>"
     );
   }).join("");
@@ -1124,7 +1185,10 @@ async function pickCard(card, btnEl) {
     if (isThird && !document.body.classList.contains("state-revealed")) {
       settleReading();
     }
-    if (isThird) glintSpread();
+    if (isThird) {
+      glintSpread();
+      showSpreadCue();
+    }
   } finally {
     busy = false;
   }
